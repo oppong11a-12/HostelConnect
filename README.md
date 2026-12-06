@@ -247,13 +247,11 @@ The project is organised into application modules and supporting resources.
 ```text
 HostelConnect/
 │
-├── admin/
-├── student/
-├── owner/
 ├── config/
 │   ├── auth_check.php
 │   ├── database.php
 │   └── role_check.php
+    └── paystack.php
 │
 ├── public/
 │   └── images/
@@ -263,7 +261,7 @@ HostelConnect/
 │   ├── testing/
 │   ├── sprint-plans/
 │   ├── risk-register/
-│   └── reflections/
+│   └── individual-reflections/
 │
 ├── tests/
 │
@@ -273,7 +271,6 @@ HostelConnect/
 └── ...
 ```
 
-*Note: The structure above is illustrative. Refer to the actual repository for the complete directory structure.*
 
 ---
 
@@ -398,8 +395,6 @@ We also appreciate the contributions and collaboration of every team member thro
 
 ---
 
-**HostelConnect — Connecting Students to Their Ideal Accommodation.**
-
 
 # 20. System Diagrams
 
@@ -440,3 +435,5 @@ The following diagrams illustrate the analysis, structure, and workflows of Host
 ![HostelConnect Activity Diagram](documentation/diagrams/Activity_Diagram_Booking.png)
 
 ---
+
+**HostelConnect — Connecting Students to Their Ideal Accommodation.**
