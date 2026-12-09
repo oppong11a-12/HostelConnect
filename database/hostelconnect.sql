@@ -1,6 +1,6 @@
-CREATE DATABASE IF NOT EXISTS hostelconnect_db;
+CREATE DATABASE IF NOT EXISTS if0_43597736_hostelconnect;
 
-USE hostelconnect_db;
+USE if0_43597736_hostelconnect;
 
 -- 1. UNIVERSITIES
 CREATE TABLE universities (
