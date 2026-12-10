@@ -11,6 +11,6 @@ if (!isset($_SESSION['user_id'])) {
 
     $_SESSION['auth_error'] = "Please sign in to access this page.";
 
-    header("Location: /HostelConnect/modules/authentication/login.php");
+    header("Location: /modules/authentication/login.php");
     exit;
 }
