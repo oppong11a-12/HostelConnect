@@ -1,7 +1,3 @@
-CREATE DATABASE IF NOT EXISTS if0_43597736_hostelconnect;
-
-USE if0_43597736_hostelconnect;
-
 -- 1. UNIVERSITIES
 CREATE TABLE universities (
     university_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -18,6 +14,7 @@ CREATE TABLE users (
     phone_number VARCHAR(20),
     password VARCHAR(255) NOT NULL,
     role ENUM('Student', 'Owner', 'Admin') NOT NULL,
+    approval_status ENUM('Pending', 'Approved', 'Rejected') NOT NULL DEFAULT 'Approved',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
