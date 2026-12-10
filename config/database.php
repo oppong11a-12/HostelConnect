@@ -2,66 +2,16 @@
 
 declare(strict_types=1);
 
-/*
-|--------------------------------------------------------------------------
-| HostelConnect Database Configuration
-|--------------------------------------------------------------------------
-| Automatically selects the correct database depending on the environment.
-| Local development: XAMPP
-| Live production: InfinityFree
-|--------------------------------------------------------------------------
-*/
-
-// Detect the current hosting environment
-$isLocalhost = in_array(
-    strtolower($_SERVER['HTTP_HOST'] ?? ''),
-    ['localhost', '127.0.0.1'],
-    true
-);
-
-if ($isLocalhost) {
-
-    /*
-    |--------------------------------------------------------------------------
-    | LOCAL XAMPP DATABASE
-    |--------------------------------------------------------------------------
-    */
-
-    $host = '127.0.0.1';
-    $port = '3306';
-    $dbname = 'hostelconnect_db';
-    $username = 'root';
-    $password = '';
-
-} else {
-
-    /*
-    |--------------------------------------------------------------------------
-    | INFINITYFREE LIVE DATABASE
-    |--------------------------------------------------------------------------
-    */
-
-    $host = 'sql213.infinityfree.com';
-    $port = '3306';
-    $dbname = 'if0_43597736_hostelconnect';
-    $username = 'if0_43597736';
-
-    // Set this to your actual InfinityFree database password.
-    $password = 'NanaAkwasi1';
-
-}
-
-
-/*
-|--------------------------------------------------------------------------
-| Establish PDO Database Connection
-|--------------------------------------------------------------------------
-*/
+$host = "localhost";
+$port = "3306";
+$dbname = "hostelconnect_db";
+$username = "root";
+$password = "";
 
 try {
 
     $pdo = new PDO(
-        "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8mb4",
+        "mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4",
         $username,
         $password,
         [
@@ -73,14 +23,8 @@ try {
 
 } catch (PDOException $e) {
 
-    // Record the actual error privately.
-    error_log(
-        'HostelConnect Database Connection Failed: ' . $e->getMessage()
-    );
+    error_log("Database connection failed: " . $e->getMessage());
 
-    // Display a safe message to visitors.
-    http_response_code(500);
-
-    exit('Unable to connect to the database. Please try again later.');
+    die("Unable to connect to the database. Please try again later.");
 
 }

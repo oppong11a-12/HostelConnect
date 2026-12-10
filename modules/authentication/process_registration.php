@@ -33,7 +33,7 @@ $role = $_POST['role'] ?? '';
 $password = $_POST['password'] ?? '';
 $confirmPassword = $_POST['confirm_password'] ?? '';
 
-// Preserve non-sensitive fields
+// Preserve non-sensitive fields if validation fails
 $_SESSION['old_input'] = [
     'full_name' => $fullName,
     'email' => $email,
@@ -106,31 +106,12 @@ try {
     // Securely hash the password
     $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
-    // Assign approval status automatically
-    $approvalStatus = ($role === 'Owner')
-        ? 'Pending'
-        : 'Approved';
-
-    // Insert new account with approval status
+    // Insert new account
     $sql = "
         INSERT INTO users
-        (
-            full_name,
-            email,
-            phone_number,
-            password,
-            role,
-            approval_status
-        )
+        (full_name, email, phone_number, password, role)
         VALUES
-        (
-            :full_name,
-            :email,
-            :phone_number,
-            :password,
-            :role,
-            :approval_status
-        )
+        (:full_name, :email, :phone_number, :password, :role)
     ";
 
     $statement = $pdo->prepare($sql);
@@ -140,25 +121,17 @@ try {
         ':email' => $email,
         ':phone_number' => $phoneNumber !== '' ? $phoneNumber : null,
         ':password' => $hashedPassword,
-        ':role' => $role,
-        ':approval_status' => $approvalStatus
+        ':role' => $role
     ]);
 
     // Clear old form information
     unset($_SESSION['old_input']);
 
-    // Generate fresh CSRF token
+    // Generate a fresh CSRF token
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 
-    // Different success messages
-    if ($role === 'Owner') {
-        $_SESSION['auth_success'] =
-            "Your Owner application has been submitted successfully. "
-            . "Please wait for administrator approval before accessing Owner features.";
-    } else {
-        $_SESSION['auth_success'] =
-            "Your Student account has been created successfully. Please sign in.";
-    }
+    // Success message
+    $_SESSION['auth_success'] = "Your account has been created successfully. Please sign in.";
 
     header("Location: login.php");
     exit;
